@@ -3,13 +3,20 @@ const API_URL = "https://restcountries.com/v3.1/all?fields=name,flags,population
 const countriesBox = document.getElementById("countries");
 const loader = document.getElementById("loader");
 
+const searchInput = document.getElementById("search");
+const regionSelect = document.getElementById("region");
+const sortSelect = document.getElementById("sort");
+
+let allCountries = [];
+
 async function fetchCountries() {
     loader.style.display = "block";
 
     try {
         const res = await fetch(API_URL);
         const data = await res.json();
-        showCountries(data);
+        allCountries = data;
+        showCountries(allCountries);
     } catch (err) {
         countriesBox.innerHTML = "Error loading data";
     } finally {
@@ -34,3 +41,30 @@ function showCountries(data) {
         countriesBox.innerHTML += card;
     });
 }
+
+function applyFilters() {
+    let filtered = allCountries;
+
+    const searchText = searchInput.value.toLowerCase();
+    filtered = filtered.filter(c =>
+        c.name.common.toLowerCase().includes(searchText)
+    );
+
+    const region = regionSelect.value;
+    if (region) {
+        filtered = filtered.filter(c => c.region === region);
+    }
+
+    const sort = sortSelect.value;
+    if (sort === "pop-asc") {
+        filtered = filtered.sort((a, b) => a.population - b.population);
+    } else if (sort === "pop-desc") {
+        filtered = filtered.sort((a, b) => b.population - a.population);
+    }
+
+    showCountries(filtered);
+}
+
+searchInput.addEventListener("input", applyFilters);
+regionSelect.addEventListener("change", applyFilters);
+sortSelect.addEventListener("change", applyFilters);

@@ -51,3 +51,29 @@ main {
     font-size: 14px;
     color: #555;
 }
+#controls {
+    display: flex;
+    gap: 10px;
+    margin: 20px;
+    flex-wrap: wrap;
+}
+
+#controls input,
+#controls select {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+
+@media (max-width: 600px) {
+    #controls {
+        flex-direction: column;
+    }
+
+    #controls input,
+    #controls select {
+        width: 100%;
+    }
+}
