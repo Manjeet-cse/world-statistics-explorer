@@ -1,38 +1,42 @@
-🌍 World Statistics Explorer
-About This Project
-Hi! This is my project submission for the Web Application Programming course. I am building a web app called "World Statistics Explorer" that lets users explore data about different countries around the world.
+# 🌍 World Statistics Explorer
 
-The main goal of this project is to practice fetching data from a public API and manipulating that data using JavaScript Array methods (like map, filter, sort, and reduce) without using traditional for/while loops.
+## About this project
+This project is made for my Web Application Programming course. The idea behind this project is to create a simple web app where users can explore information about different countries.
 
-API I Am Using
-I decided to use the REST Countries API.
+I used this project to practice working with APIs and JavaScript functions like map, filter and sort.
 
-Endpoint: https://restcountries.com/v3.1/all
-Optimization: To make the app load faster, I am using the ?fields= parameter (e.g., ?fields=name,flags,population,region,area,capital). This way, I only fetch the exact data I need instead of downloading huge JSON files.
-Project Structure
-I am building this as a Multi-Page Application (MPA) to keep my code clean and organized:
+---
 
-index.html: The main dashboard where all countries are listed.
-details.html: A separate page that shows detailed information about a single country when clicked.
-analytics.html: A page dedicated to showing global stats.
-I have also separated my CSS and JavaScript into different folders (css/ and js/) so the logic and styling don't get mixed up.
-Features & JavaScript Logic
-Here is how I plan to implement the course requirements using Array Higher-Order Functions:
+## API used
+For this project, I used the REST Countries API.
 
-Search (using filter / find)
+Main API:  
+https://restcountries.com/v3.1/all  
 
-A search bar where users can type a country's name and see the results update instantly.
-Filtering Data (using filter)
+Optimized API:  
+https://restcountries.com/v3.1/all?fields=name,flags,population,region,capital  
 
-By Region: A dropdown to only show countries from a specific continent (like Asia or Europe).
-By Population: An input to filter out countries that have a population below a certain number.
-Sorting Data (using sort)
+---
 
-Users can sort the country cards by Population (Highest to Lowest) or by total Land Area.
-Calculating Stats (using reduce)
+## Live website
+https://world-statistics-explorer.vercel.app/
 
-On the analytics page, I will use the reduce() method to calculate things like the total combined population of all the countries currently showing on the screen.
-Tech Stack
-HTML5 - CSS3 (Writing custom CSS to practice my UI/layout skills)
-Vanilla JavaScript (ES6+, Fetch API, Promises)
-Created by: Manjeet
+---
+
+## Features
+- Shows list of all countries  
+- Search countries by name  
+- Filter countries by region  
+- Sort countries by population  
+
+---
+
+## Project structure
+- index.html → main page  
+- css/style.css → styling  
+- script.js → JavaScript logic  
+
+---
+
+## Author
+Manjeet
